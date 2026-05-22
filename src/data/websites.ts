@@ -18,7 +18,7 @@ export const WEBSITES: Record<string, string> = {
   kontrapunkt: 'https://kontrapunkt.com',
   pentagram: 'https://pentagram.com',
   'wolff-olins': 'https://wolffolins.com',
-  'dn-co': 'https://dn-co.com',
+  'dn-co': 'https://dnco.com',
   'moving-brands': 'https://movingbrands.com',
   'the-mill': 'https://themill.com',
   mpc: 'https://www.mpcvfx.com',
