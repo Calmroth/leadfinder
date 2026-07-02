@@ -3,7 +3,7 @@ import type { Discipline, Seniority } from './taxonomy';
 /** ISO date stamped by the jobs-refresher pipeline on each successful run.
  *  Surfaced in the app footer so users can see how fresh the listings are.
  *  Rewritten in-place by the refresh script; do not edit by hand. */
-export const JOBS_LAST_UPDATED = '2026-06-09';
+export const JOBS_LAST_UPDATED = '2026-07-02';
 
 export type Job = {
   id: string;
@@ -21,199 +21,290 @@ const daysAgo = (n: number) => {
   d.setDate(d.getDate() - n);
   return d.toISOString();
 };
-const hoursAgo = (n: number) => {
-  const d = new Date(today);
-  d.setHours(d.getHours() - n);
-  return d.toISOString();
-};
-
 export const JOBS: Job[] = [
   // ----------------------------------------------------------------
-  // Live-scraped — 2026-06-09 refresh
+  // Live-scraped — 2026-07-02 refresh
   // ----------------------------------------------------------------
 
-  // BVD (Stockholm)
-  { id: 'bvd-we-are-hiring-3d-motion-designer', firmId: 'bvd', title: '3D & Motion Designer', discipline: 'CG Generalist', seniority: 'Mid', postedAt: '2026-06-09' },
-  { id: 'bvd-we-are-hiring-motion-designer', firmId: 'bvd', title: 'Motion Designer', discipline: 'Motion Designer', seniority: 'Mid', postedAt: '2026-06-09' },
+  // Pentagram (New York)
+  { id: 'pentagram-design-intern', firmId: 'pentagram', title: 'Design Intern', discipline: 'Visual Designer', seniority: 'Junior', postedAt: '2026-07-02' },
 
-  // Kurppa Hosk (Stockholm)
-  { id: 'kurppa-hosk-senior-brand-designer', firmId: 'kurppa-hosk', title: 'Senior Brand Designer', discipline: 'Brand Designer', seniority: 'Senior', postedAt: '2026-06-09' },
-  { id: 'kurppa-hosk-junior-brand-designer', firmId: 'kurppa-hosk', title: 'Junior Brand Designer', discipline: 'Brand Designer', seniority: 'Junior', postedAt: '2026-06-09' },
+  // Wolff-Olins (London)
+  { id: 'wolff-olins-senior-designer', firmId: 'wolff-olins', title: 'Senior Designer', discipline: 'Visual Designer', seniority: 'Senior', postedAt: '2026-07-02' },
 
-  // Bakken & Bæck (Oslo)
-  { id: 'bakken-baeck-lead-product-designer', firmId: 'bakken-baeck', title: 'Lead Product Designer', discipline: 'UI Designer', seniority: 'Lead', postedAt: '2026-06-09' },
-  { id: 'bakken-baeck-product-designer', firmId: 'bakken-baeck', title: 'Product Designer', discipline: 'UI Designer', seniority: 'Mid', postedAt: '2026-06-09' },
-  { id: 'bakken-baeck-senior-brand-designer', firmId: 'bakken-baeck', title: 'Senior Brand Designer', discipline: 'Brand Designer', seniority: 'Senior', postedAt: '2026-05-04' },
+  // DN-CO (London)
+  { id: 'dn-co-senior-brand-designer-maternity-cover', firmId: 'dn-co', title: 'Senior Brand Designer (Maternity Cover)', discipline: 'Brand Designer', seniority: 'Senior', postedAt: '2026-07-02' },
+
+  // Moving Brands (London)
+  { id: 'moving-brands-designer', firmId: 'moving-brands', title: 'Designer', discipline: 'Visual Designer', seniority: 'Mid', postedAt: '2026-07-02' },
+  { id: 'moving-brands-ux-designer', firmId: 'moving-brands', title: 'UX Designer', discipline: 'UX Designer', seniority: 'Mid', postedAt: '2026-07-02' },
+  { id: 'moving-brands-designer-for-labs', firmId: 'moving-brands', title: 'Designer for Labs', discipline: 'Visual Designer', seniority: 'Mid', postedAt: '2026-07-02' },
+  { id: 'moving-brands-freelance-motion-designer', firmId: 'moving-brands', title: 'Freelance Motion Designer', discipline: 'Motion Designer', seniority: 'Mid', postedAt: '2026-07-02' },
+
+  // The Mill (Chicago)
+  { id: 'the-mill-designer-animator', firmId: 'the-mill', title: 'Designer/Animator', discipline: 'Motion Designer', seniority: 'Mid', postedAt: '2026-07-02' },
 
   // Mutabor (Hamburg)
-  { id: 'mutabor-art-director-interior-design-retail-design-f-m-d', firmId: 'mutabor', title: 'Art Director Interior Design / Retail Design (f/m/d)', discipline: 'Art Director', seniority: 'Mid', postedAt: '2026-06-09' },
-  { id: 'mutabor-art-director-corporate-identity-f-m-d', firmId: 'mutabor', title: 'Art Director - Corporate Identity (f/m/d)', discipline: 'Art Director', seniority: 'Mid', postedAt: '2026-06-09' },
-  { id: 'mutabor-art-director-design-f-m-d', firmId: 'mutabor', title: 'Art Director Design (f/m/d)', discipline: 'Art Director', seniority: 'Mid', postedAt: '2026-06-09' },
-  { id: 'mutabor-junior-art-director-digital-f-m-d', firmId: 'mutabor', title: 'Junior Art Director Digital (f/m/d)', discipline: 'Art Director', seniority: 'Junior', postedAt: '2026-06-09' },
+  { id: 'mutabor-junior-art-director-digital-f-m-d', firmId: 'mutabor', title: 'Junior Art Director Digital (f/m/d)', discipline: 'Art Director', seniority: 'Junior', postedAt: '2026-07-02' },
+  { id: 'mutabor-art-director-design-f-m-d', firmId: 'mutabor', title: 'Art Director Design (f/m/d)', discipline: 'Art Director', seniority: 'Mid', postedAt: '2026-07-02' },
+  { id: 'mutabor-art-director-interior-design-retail-design-f-m-d', firmId: 'mutabor', title: 'Art Director Interior Design / Retail Design (f/m/d)', discipline: 'Art Director', seniority: 'Mid', postedAt: '2026-07-02' },
+  { id: 'mutabor-art-director-corporate-identity-f-m-d', firmId: 'mutabor', title: 'Art Director - Corporate Identity (f/m/d)', discipline: 'Art Director', seniority: 'Mid', postedAt: '2026-07-02' },
+  { id: 'mutabor-ux-designer-m-w-d', firmId: 'mutabor', title: 'UX Designer (m/w/d)', discipline: 'UX Designer', seniority: 'Mid', postedAt: '2026-07-02' },
 
-  // Edenspiekermann (Berlin)
-  { id: 'edenspiekermann-design-director-all-genders', firmId: 'edenspiekermann', title: 'Design Director (all genders)', discipline: 'Creative Director', seniority: 'Head of', postedAt: '2026-06-09' },
-  { id: 'edenspiekermann-ux-director', firmId: 'edenspiekermann', title: 'UX Director', discipline: 'Creative Director', seniority: 'Head of', postedAt: '2026-06-09' },
-  { id: 'edenspiekermann-senior-ui-ux-designer-m-f-x', firmId: 'edenspiekermann', title: 'Senior UI/UX Designer (m/f/x)', discipline: 'UI Designer', seniority: 'Senior', postedAt: '2026-06-09' },
-  { id: 'edenspiekermann-senior-interaction-designer', firmId: 'edenspiekermann', title: 'Senior Interaction Designer', discipline: 'UX Designer', seniority: 'Senior', postedAt: '2026-06-09' },
-  { id: 'edenspiekermann-senior-designer-m-f-d', firmId: 'edenspiekermann', title: 'Senior Designer (m/f/d)', discipline: 'UI Designer', seniority: 'Senior', postedAt: '2026-06-09' },
-  { id: 'edenspiekermann-ui-ux-designer-m-f-x-berlin', firmId: 'edenspiekermann', title: 'UI/UX Designer (m/f/x) - Berlin', discipline: 'UI Designer', seniority: 'Mid', postedAt: '2026-06-09' },
-  { id: 'edenspiekermann-ui-ux-designer-m-f-x-leipzig', firmId: 'edenspiekermann', title: 'UI/UX Designer (m/f/x) - Leipzig', discipline: 'UI Designer', seniority: 'Mid', postedAt: '2026-06-09' },
-  { id: 'edenspiekermann-product-designer-hmi-automotive-focus-3d-motion-design-m-f-d', firmId: 'edenspiekermann', title: 'Product Designer HMI / Automotive Focus: 3D/Motion Design (m/f/d)', discipline: 'Motion Designer', seniority: 'Mid', postedAt: '2026-06-09' },
+  // Edenspiekermann (Berlin / Amsterdam / Los Angeles)
+  { id: 'edenspiekermann-senior-designer-m-f-d', firmId: 'edenspiekermann', title: 'Senior Designer (m/f/d)', discipline: 'Visual Designer', seniority: 'Senior', postedAt: '2026-07-02' },
+  { id: 'edenspiekermann-senior-ui-ux-designer-m-f-x', firmId: 'edenspiekermann', title: 'Senior UI/UX Designer (m/f/x)', discipline: 'UI Designer', seniority: 'Senior', postedAt: '2026-07-02' },
+  { id: 'edenspiekermann-senior-brand-visual-designer-m-f-x', firmId: 'edenspiekermann', title: 'Senior Brand / Visual Designer (m/f/x)', discipline: 'Brand Designer', seniority: 'Senior', postedAt: '2026-07-02' },
+  { id: 'edenspiekermann-ui-ux-designer-m-f-x-berlin', firmId: 'edenspiekermann', title: 'UI/UX Designer (m/f/x) - Berlin', discipline: 'UI Designer', seniority: 'Mid', postedAt: '2026-07-02' },
+  { id: 'edenspiekermann-ui-ux-designer-m-f-x-leipzig', firmId: 'edenspiekermann', title: 'UI/UX Designer (m/f/x) - Leipzig', discipline: 'UI Designer', seniority: 'Mid', postedAt: '2026-07-02' },
+  { id: 'edenspiekermann-digital-visual-designer', firmId: 'edenspiekermann', title: 'Digital Visual Designer', discipline: 'Visual Designer', seniority: 'Mid', postedAt: '2026-07-02' },
+  { id: 'edenspiekermann-designer', firmId: 'edenspiekermann', title: 'Designer', discipline: 'Visual Designer', seniority: 'Mid', postedAt: '2026-07-02' },
 
-  // Random Studio (Amsterdam)
-  { id: 'random-studio-creative-lead', firmId: 'random-studio', title: 'Creative Lead', discipline: 'Creative Director', seniority: 'Lead', postedAt: '2026-06-09' },
-  { id: 'random-studio-ux-lead', firmId: 'random-studio', title: 'UX Lead', discipline: 'UX Designer', seniority: 'Lead', postedAt: '2026-06-09' },
-  { id: 'random-studio-medior-graphic-designer', firmId: 'random-studio', title: 'Medior Graphic Designer', discipline: 'Visual Designer', seniority: 'Mid', postedAt: '2026-06-09' },
+  // Random Studio (Amsterdam / Paris)
+  { id: 'random-studio-design-intern-paris', firmId: 'random-studio', title: 'Design Intern - Paris', discipline: 'Visual Designer', seniority: 'Junior', postedAt: '2026-07-02' },
+  { id: 'random-studio-senior-spatial-designer-freelance-or-full-time', firmId: 'random-studio', title: 'Senior Spatial Designer (Freelance or Full-Time)', discipline: 'Art Director', seniority: 'Senior', postedAt: '2026-07-02' },
+  { id: 'random-studio-medior-graphic-designer', firmId: 'random-studio', title: 'Medior Graphic Designer', discipline: 'Visual Designer', seniority: 'Mid', postedAt: '2026-07-02' },
+  { id: 'random-studio-ux-lead', firmId: 'random-studio', title: 'UX Lead', discipline: 'UX Designer', seniority: 'Lead', postedAt: '2026-07-02' },
+  { id: 'random-studio-creative-lead', firmId: 'random-studio', title: 'Creative Lead', discipline: 'Creative Director', seniority: 'Lead', postedAt: '2026-07-02' },
 
   // Collins (New York)
-  { id: 'collins-senior-designer-ny-sf', firmId: 'collins', title: 'Senior Designer / NY + SF', discipline: 'Visual Designer', seniority: 'Senior', postedAt: '2026-06-09' },
-
-  // Mother Design
-  { id: 'mother-design-creative-director', firmId: 'mother-design', title: 'Creative Director', discipline: 'Creative Director', seniority: 'Senior', postedAt: '2026-06-09' },
-  { id: 'mother-design-senior-branding-designer-london', firmId: 'mother-design', title: 'Senior Branding Designer - London', discipline: 'Brand Designer', seniority: 'Senior', postedAt: '2026-06-09' },
+  { id: 'collins-senior-designer', firmId: 'collins', title: 'Senior Designer', discipline: 'Brand Designer', seniority: 'Senior', postedAt: '2026-07-02' },
 
   // Gretel (New York)
-  { id: 'gretel-senior-designer-231110', firmId: 'gretel', title: 'Senior Designer (231110)', discipline: 'Visual Designer', seniority: 'Senior', postedAt: '2026-06-09' },
-  { id: 'gretel-mid-level-designer-230830', firmId: 'gretel', title: 'Mid Level Designer (230830)', discipline: 'Visual Designer', seniority: 'Mid', postedAt: '2026-06-09' },
+  { id: 'gretel-senior-designer', firmId: 'gretel', title: 'Senior Designer', discipline: 'Brand Designer', seniority: 'Senior', postedAt: '2026-07-02' },
 
   // Instrument (Portland)
-  { id: 'instrument-creative-director', firmId: 'instrument', title: 'Creative Director', discipline: 'Creative Director', seniority: 'Senior', postedAt: '2026-06-09' },
-  { id: 'instrument-associate-creative-director', firmId: 'instrument', title: 'Associate Creative Director', discipline: 'Creative Director', seniority: 'Junior', postedAt: '2026-06-09' },
-  { id: 'instrument-associate-design-director-contract', firmId: 'instrument', title: 'Associate Design Director (Contract)', discipline: 'Art Director', seniority: 'Junior', postedAt: '2026-06-09' },
-  { id: 'instrument-brand-visual-designer-join-our-freelance-roster', firmId: 'instrument', title: 'Brand/Visual Designer (Join Our Freelance Roster)', discipline: 'Visual Designer', seniority: 'Mid', postedAt: '2026-06-09' },
+  { id: 'instrument-design-director-product-design', firmId: 'instrument', title: 'Design Director, Product Design', discipline: 'Creative Director', seniority: 'Head of', postedAt: '2026-07-02' },
 
   // MetaLab (Victoria, Canada)
-  { id: 'metalab-executive-design-director-brand-product', firmId: 'metalab', title: 'Executive Design Director (Brand & Product)', discipline: 'Creative Director', seniority: 'Head of', postedAt: '2026-06-09' },
-  { id: 'metalab-design-lead', firmId: 'metalab', title: 'Design Lead', discipline: 'UI Designer', seniority: 'Lead', postedAt: '2026-06-09' },
-  { id: 'metalab-principal-product-designer', firmId: 'metalab', title: 'Principal Product Designer', discipline: 'UI Designer', seniority: 'Principal', postedAt: '2026-06-09' },
-  { id: 'metalab-brand-director', firmId: 'metalab', title: 'Brand Director', discipline: 'Art Director', seniority: 'Senior', postedAt: '2026-06-09' },
-  { id: 'metalab-design-director', firmId: 'metalab', title: 'Design Director', discipline: 'Art Director', seniority: 'Senior', postedAt: '2026-06-09' },
-  { id: 'metalab-ai-native-product-designer', firmId: 'metalab', title: 'AI Native Product Designer', discipline: 'UI Designer', seniority: 'Mid', postedAt: '2026-06-09' },
-  { id: 'metalab-motion-design-specialist', firmId: 'metalab', title: 'Motion Design Specialist', discipline: 'Motion Designer', seniority: 'Mid', postedAt: '2026-06-09' },
+  { id: 'metalab-executive-design-director-brand-product', firmId: 'metalab', title: 'Executive Design Director (Brand & Product)', discipline: 'Creative Director', seniority: 'Head of', postedAt: '2026-07-02' },
+  { id: 'metalab-design-lead', firmId: 'metalab', title: 'Design Lead', discipline: 'UI Designer', seniority: 'Lead', postedAt: '2026-07-02' },
+  { id: 'metalab-principal-product-designer', firmId: 'metalab', title: 'Principal Product Designer', discipline: 'UI Designer', seniority: 'Principal', postedAt: '2026-07-02' },
+  { id: 'metalab-brand-director', firmId: 'metalab', title: 'Brand Director', discipline: 'Brand Designer', seniority: 'Head of', postedAt: '2026-07-02' },
+  { id: 'metalab-design-director', firmId: 'metalab', title: 'Design Director', discipline: 'Creative Director', seniority: 'Head of', postedAt: '2026-07-02' },
+  { id: 'metalab-ai-native-product-designer', firmId: 'metalab', title: 'AI Native Product Designer', discipline: 'UI Designer', seniority: 'Mid', postedAt: '2026-07-02' },
+  { id: 'metalab-motion-design-specialist', firmId: 'metalab', title: 'Motion Design Specialist', discipline: 'Motion Designer', seniority: 'Mid', postedAt: '2026-07-02' },
 
-  // Sid Lee (Montreal, Canada)
-  { id: 'sid-lee-designer-graphique-graphic-designer', firmId: 'sid-lee', title: 'Designer Graphique - Graphic Designer', discipline: 'Visual Designer', seniority: 'Mid', postedAt: '2026-06-09' },
-  { id: 'sid-lee-directeur-trice-artistique-art-director-montreal', firmId: 'sid-lee', title: 'Directeur.trice Artistique - Art Director', discipline: 'Art Director', seniority: 'Mid', postedAt: '2026-06-09' },
-  { id: 'sid-lee-directeur-trice-artistique-senior-senior-art-director', firmId: 'sid-lee', title: 'Directeur.trice Artistique Senior - Senior Art Director', discipline: 'Art Director', seniority: 'Senior', postedAt: '2026-06-09' },
-  { id: 'sid-lee-directeur-trice-artistique-contenu-art-director-content', firmId: 'sid-lee', title: 'Directeur.trice artistique, contenu - Art Director, Content', discipline: 'Art Director', seniority: 'Mid', postedAt: '2026-06-09' },
-  { id: 'sid-lee-equipe-creative-junior-jr-creative-team', firmId: 'sid-lee', title: 'Equipe Creative Junior - Jr. Creative Team', discipline: 'Art Director', seniority: 'Junior', postedAt: '2026-06-09' },
-  { id: 'sid-lee-motion-designer-generalist-3d-motion-designer-3d-generalist', firmId: 'sid-lee', title: 'Motion Designer/Generaliste 3D - Motion Designer/3D Generalist', discipline: 'Motion Designer', seniority: 'Mid', postedAt: '2026-06-09' },
-  { id: 'sid-lee-designer-ui-ui-designer', firmId: 'sid-lee', title: 'Designer UI - UI Designer', discipline: 'UI Designer', seniority: 'Mid', postedAt: '2026-06-09' },
-  { id: 'sid-lee-creative-director-ny', firmId: 'sid-lee', title: 'Creative Director, NY', discipline: 'Creative Director', seniority: 'Senior', postedAt: '2026-06-09' },
-  { id: 'sid-lee-design-director-global-task-force', firmId: 'sid-lee', title: 'Design Director - Global Task Force', discipline: 'Art Director', seniority: 'Senior', postedAt: '2026-06-09' },
-  { id: 'sid-lee-creative-team', firmId: 'sid-lee', title: 'Creative Team', discipline: 'Art Director', seniority: 'Mid', postedAt: '2026-06-09' },
+  // Sid Lee (Montreal)
+  { id: 'sid-lee-designer-graphique-graphic-designer', firmId: 'sid-lee', title: 'Designer Graphique - Graphic Designer', discipline: 'Visual Designer', seniority: 'Mid', postedAt: '2026-07-02' },
+  { id: 'sid-lee-directeur-trice-artistique-senior-senior-art-director', firmId: 'sid-lee', title: 'Directeur.trice Artistique Senior - Senior Art Director', discipline: 'Art Director', seniority: 'Senior', postedAt: '2026-07-02' },
+  { id: 'sid-lee-directeur-trice-artistique-contenu-art-director-content', firmId: 'sid-lee', title: 'Directeur.trice artistique, contenu - Art Director, Content', discipline: 'Art Director', seniority: 'Mid', postedAt: '2026-07-02' },
 
   // For The People (Sydney)
-  { id: 'for-the-people-design-director', firmId: 'for-the-people', title: 'Design Director', discipline: 'Art Director', seniority: 'Senior', postedAt: '2026-06-09' },
+  { id: 'for-the-people-design-director', firmId: 'for-the-people', title: 'Design Director', discipline: 'Art Director', seniority: 'Head of', postedAt: '2026-07-02' },
 
-  // AFRY (Sweden)
-  { id: 'afry-stockholm-ux-ui-designer', firmId: 'afry-stockholm', title: 'UX/UI Designer', discipline: 'UX Designer', seniority: 'Mid', postedAt: '2026-06-09' },
-  { id: 'afry-gothenburg-experienced-visualization-and-graphical-designer-lead', firmId: 'afry-gothenburg', title: 'Experienced Visualization and Graphical Designer Lead', discipline: 'Visual Designer', seniority: 'Lead', postedAt: '2026-05-22' },
+  // Kurppa Hosk (Stockholm)
+  { id: 'kurppa-hosk-senior-brand-designer', firmId: 'kurppa-hosk', title: 'Senior Brand Designer', discipline: 'Brand Designer', seniority: 'Senior', postedAt: '2026-07-02' },
+  { id: 'kurppa-hosk-junior-brand-designer', firmId: 'kurppa-hosk', title: 'Junior Brand Designer', discipline: 'Brand Designer', seniority: 'Junior', postedAt: '2026-07-02' },
 
-  // Nexer Group (Gothenburg)
-  { id: 'nexer-gothenburg-erfaren-service-designer-till-nexer-maverick', firmId: 'nexer-gothenburg', title: 'Erfaren Service Designer till Nexer Maverick', discipline: 'UX Designer', seniority: 'Senior', postedAt: '2026-04-07' },
+  // Goodbye Kansas (London / Stockholm)
+  { id: 'goodbye-kansas-realtime-artist-general-application', firmId: 'goodbye-kansas', title: 'Realtime Artist - General Application', discipline: 'CG Generalist', seniority: 'Mid', postedAt: '2026-07-02' },
+  { id: 'goodbye-kansas-crowd-fx-artist', firmId: 'goodbye-kansas', title: 'Crowd FX Artist', discipline: 'CG Generalist', seniority: 'Mid', postedAt: '2026-07-02' },
+  { id: 'goodbye-kansas-senior-character-creature-artist', firmId: 'goodbye-kansas', title: 'Senior Character & Creature Artist', discipline: '3D Artist', seniority: 'Senior', postedAt: '2026-07-02' },
 
-  // Knowit (Oslo)
-  { id: 'knowit-oslo-senior-ux-designere-til-innovative-og-samfunnsnyttige-losninger', firmId: 'knowit-oslo', title: 'Senior UX-Designere til innovative og samfunnsnyttige losninger', discipline: 'UX Designer', seniority: 'Senior', postedAt: '2026-06-09' },
-  { id: 'knowit-oslo-engasjerte-ux-designere-til-givende-og-samfunnsnyttige-innovasjonsprosjekter', firmId: 'knowit-oslo', title: 'Engasjerte UX-designere til givende og samfunnsnyttige innovasjonsprosjekter', discipline: 'UX Designer', seniority: 'Mid', postedAt: '2026-06-09' },
+  // Bond (Helsinki)
+  { id: 'bond-freelancer', firmId: 'bond', title: 'Freelancer', discipline: 'Brand Designer', seniority: 'Senior', postedAt: '2026-07-02' },
 
-  // Tietoevry
-  { id: 'tietoevry-helsinki-junior-ux-designer-tietoevry-create-m-f-d', firmId: 'tietoevry-helsinki', title: 'Junior UX Designer - Tietoevry Create (m/f/d)', discipline: 'UX Designer', seniority: 'Junior', postedAt: '2026-06-09' },
-  { id: 'tietoevry-stockholm-ux-ui-designer-tieto-banktech-m-f-d', firmId: 'tietoevry-stockholm', title: 'UX/UI Designer - Tieto Banktech (m/f/d)', discipline: 'UX Designer', seniority: 'Mid', postedAt: '2026-03-06' },
+  // Bakken & Bæck (Oslo)
+  { id: 'bakken-baeck-lead-product-designer', firmId: 'bakken-baeck', title: 'Lead Product Designer', discipline: 'UX Designer', seniority: 'Lead', postedAt: '2026-07-02' },
+  { id: 'bakken-baeck-product-designer', firmId: 'bakken-baeck', title: 'Product Designer', discipline: 'UX Designer', seniority: 'Mid', postedAt: '2026-07-02' },
+  { id: 'bakken-baeck-senior-brand-designer', firmId: 'bakken-baeck', title: 'Senior Brand Designer', discipline: 'Brand Designer', seniority: 'Senior', postedAt: '2026-07-02' },
+  { id: 'bakken-baeck-freelance-senior-art-director', firmId: 'bakken-baeck', title: 'Freelance — Senior Art Director', discipline: 'Art Director', seniority: 'Senior', postedAt: '2026-07-02' },
+  { id: 'bakken-baeck-freelance-senior-digital-designer', firmId: 'bakken-baeck', title: 'Freelance — Senior Digital Designer', discipline: 'Visual Designer', seniority: 'Senior', postedAt: '2026-07-02' },
+  { id: 'bakken-baeck-freelance-senior-motion-designer', firmId: 'bakken-baeck', title: 'Freelance — Senior Motion Designer', discipline: 'Motion Designer', seniority: 'Senior', postedAt: '2026-07-02' },
+  { id: 'bakken-baeck-freelance-product-designers', firmId: 'bakken-baeck', title: 'Freelance — Product Designers', discipline: 'UX Designer', seniority: 'Mid', postedAt: '2026-07-02' },
 
-  // Visma (Oslo)
-  { id: 'visma-oslo-ux-ui-designer', firmId: 'visma-oslo', title: 'UX/UI Designer', discipline: 'UI Designer', seniority: 'Mid', postedAt: '2026-06-09' },
-  { id: 'visma-oslo-product-designer', firmId: 'visma-oslo', title: 'Product Designer', discipline: 'UI Designer', seniority: 'Mid', postedAt: '2026-06-09' },
+  // Frontify Creative (St. Gallen, Switzerland)
+  { id: 'frontify-creative-senior-designer', firmId: 'frontify-creative', title: 'Senior Designer', discipline: 'Brand Designer', seniority: 'Senior', postedAt: '2026-07-02' },
+  { id: 'frontify-creative-senior-product-designer', firmId: 'frontify-creative', title: 'Senior Product Designer', discipline: 'UI Designer', seniority: 'Senior', postedAt: '2026-07-02' },
+  { id: 'frontify-creative-principal-product-designer-group-guidelines-finder', firmId: 'frontify-creative', title: 'Principal Product Designer - Group Guidelines & Finder', discipline: 'UI Designer', seniority: 'Principal', postedAt: '2026-07-02' },
+  { id: 'frontify-creative-principal-product-designer-design-systems', firmId: 'frontify-creative', title: 'Principal Product Designer - Design Systems', discipline: 'UI Designer', seniority: 'Principal', postedAt: '2026-07-02' },
+  { id: 'frontify-creative-director-product-design', firmId: 'frontify-creative', title: 'Director, Product Design', discipline: 'UI Designer', seniority: 'Head of', postedAt: '2026-07-02' },
 
-  // Cognizant (London)
-  { id: 'cognizant-london-senior-product-designer', firmId: 'cognizant-london', title: 'Senior Product Designer', discipline: 'UI Designer', seniority: 'Senior', postedAt: '2026-06-09' },
+  // Kontrapunkt (Tokyo)
+  { id: 'kontrapunkt-design-intern', firmId: 'kontrapunkt', title: 'Design Intern', discipline: 'Visual Designer', seniority: 'Junior', postedAt: '2026-07-02' },
 
-  // Infosys WongDoody (London)
-  { id: 'infosys-wongdoody-london-ux-lead', firmId: 'infosys-wongdoody-london', title: 'UX Lead', discipline: 'UX Designer', seniority: 'Lead', postedAt: '2026-06-09' },
-  { id: 'infosys-wongdoody-london-design-lead', firmId: 'infosys-wongdoody-london', title: 'Design Lead', discipline: 'UI Designer', seniority: 'Lead', postedAt: '2026-06-09' },
-  { id: 'infosys-wongdoody-london-creative-director-visual-design', firmId: 'infosys-wongdoody-london', title: 'Creative Director - Visual Design', discipline: 'Creative Director', seniority: 'Senior', postedAt: '2026-02-23' },
-  { id: 'infosys-wongdoody-london-product-designer', firmId: 'infosys-wongdoody-london', title: 'Product Designer', discipline: 'UI Designer', seniority: 'Mid', postedAt: '2026-06-09' },
+  // ----------------------------------------------------------------
+  // Design consultancies
+  // ----------------------------------------------------------------
 
-  // Accenture Song (Dublin)
-  { id: 'accenture-song-dublin-design-system-specialist-ux-ui', firmId: 'accenture-song-dublin', title: 'Design System Specialist - UX/UI', discipline: 'UI Designer', seniority: 'Mid', postedAt: '2026-06-09' },
+  // IDEO (San Francisco)
+  { id: 'ideo-sanfrancisco-senior-visual-communication-designer', firmId: 'ideo-sanfrancisco', title: 'Senior Visual Communication Designer', discipline: 'Visual Designer', seniority: 'Senior', postedAt: '2026-02-05' },
+  { id: 'ideo-sanfrancisco-senior-designer-visual-interaction-design', firmId: 'ideo-sanfrancisco', title: 'Senior Designer, Visual Interaction Design', discipline: 'UI Designer', seniority: 'Senior', postedAt: '2026-02-13' },
+  { id: 'ideo-sanfrancisco-visual-communication-design-lead', firmId: 'ideo-sanfrancisco', title: 'Visual Communication Design Lead', discipline: 'Visual Designer', seniority: 'Lead', postedAt: '2026-02-13' },
+  { id: 'ideo-sanfrancisco-interaction-designer', firmId: 'ideo-sanfrancisco', title: 'Interaction Designer', discipline: 'UX Designer', seniority: 'Mid', postedAt: '2026-03-25' },
+  { id: 'ideo-sanfrancisco-industrial-designer', firmId: 'ideo-sanfrancisco', title: 'Industrial Designer', discipline: 'Industrial Designer', seniority: 'Mid', postedAt: '2026-07-02' },
+  { id: 'ideo-sanfrancisco-senior-industrial-designer', firmId: 'ideo-sanfrancisco', title: 'Senior Industrial Designer', discipline: 'Industrial Designer', seniority: 'Senior', postedAt: '2026-03-25' },
+  { id: 'ideo-sanfrancisco-design-research-lead', firmId: 'ideo-sanfrancisco', title: 'Design Research Lead', discipline: 'UX Designer', seniority: 'Lead', postedAt: '2026-07-02' },
 
-  // Deloitte Digital
-  { id: 'deloitte-digital-newyork-senior-ux-designer-nyc', firmId: 'deloitte-digital-newyork', title: 'Senior UX Designer NYC', discipline: 'UX Designer', seniority: 'Senior', postedAt: '2026-06-09' },
-  { id: 'deloitte-digital-london-deloitte-digital-ux-designer-consultant-london', firmId: 'deloitte-digital-london', title: 'Deloitte Digital UX Designer - Consultant, London', discipline: 'UX Designer', seniority: 'Mid', postedAt: '2026-06-09' },
-  { id: 'deloitte-digital-london-ux-designer-consultant-innovation-solutions-risk-advisory-london', firmId: 'deloitte-digital-london', title: 'UX Designer Consultant - Innovation Solutions, Risk Advisory, London', discipline: 'UX Designer', seniority: 'Mid', postedAt: '2026-06-09' },
-  { id: 'deloitte-digital-london-experience-designer-service-designer-defence-and-security-london', firmId: 'deloitte-digital-london', title: 'Experience Designer / Service Designer, Defence and Security, London', discipline: 'UX Designer', seniority: 'Mid', postedAt: '2026-06-09' },
-  { id: 'deloitte-digital-stockholm-ux-designer-to-deloitte-digital', firmId: 'deloitte-digital-stockholm', title: 'UX Designer to Deloitte Digital', discipline: 'UX Designer', seniority: 'Mid', postedAt: '2026-02-20' },
+  // IDEO (London)
+  { id: 'ideo-london-senior-visual-communication-designer', firmId: 'ideo-london', title: 'Senior Visual Communication Designer', discipline: 'Visual Designer', seniority: 'Senior', postedAt: '2026-02-05' },
+  { id: 'ideo-london-senior-designer-visual-interaction-design', firmId: 'ideo-london', title: 'Senior Designer, Visual Interaction Design', discipline: 'UI Designer', seniority: 'Senior', postedAt: '2026-02-13' },
+  { id: 'ideo-london-visual-communication-design-lead', firmId: 'ideo-london', title: 'Visual Communication Design Lead', discipline: 'Visual Designer', seniority: 'Lead', postedAt: '2026-02-13' },
+  { id: 'ideo-london-interaction-designer', firmId: 'ideo-london', title: 'Interaction Designer', discipline: 'UX Designer', seniority: 'Mid', postedAt: '2026-03-25' },
+  { id: 'ideo-london-industrial-designer', firmId: 'ideo-london', title: 'Industrial Designer', discipline: 'Industrial Designer', seniority: 'Mid', postedAt: '2026-07-02' },
+  { id: 'ideo-london-senior-industrial-designer', firmId: 'ideo-london', title: 'Senior Industrial Designer', discipline: 'Industrial Designer', seniority: 'Senior', postedAt: '2026-03-25' },
+  { id: 'ideo-london-design-research-lead', firmId: 'ideo-london', title: 'Design Research Lead', discipline: 'UX Designer', seniority: 'Lead', postedAt: '2026-07-02' },
 
   // IDEO (Tokyo)
-  { id: 'ideo-tokyo-interaction-designer', firmId: 'ideo-tokyo', title: 'Interaction Designer', discipline: 'UX Designer', seniority: 'Mid', postedAt: '2026-06-09' },
+  { id: 'ideo-tokyo-senior-visual-communication-designer', firmId: 'ideo-tokyo', title: 'Senior Visual Communication Designer', discipline: 'Visual Designer', seniority: 'Senior', postedAt: '2026-02-05' },
+  { id: 'ideo-tokyo-senior-designer-visual-interaction-design', firmId: 'ideo-tokyo', title: 'Senior Designer, Visual Interaction Design', discipline: 'UI Designer', seniority: 'Senior', postedAt: '2026-02-13' },
+  { id: 'ideo-tokyo-visual-communication-design-lead', firmId: 'ideo-tokyo', title: 'Visual Communication Design Lead', discipline: 'Visual Designer', seniority: 'Lead', postedAt: '2026-02-13' },
+  { id: 'ideo-tokyo-interaction-designer', firmId: 'ideo-tokyo', title: 'Interaction Designer', discipline: 'UX Designer', seniority: 'Mid', postedAt: '2026-03-25' },
+  { id: 'ideo-tokyo-industrial-designer', firmId: 'ideo-tokyo', title: 'Industrial Designer', discipline: 'Industrial Designer', seniority: 'Mid', postedAt: '2026-07-02' },
+  { id: 'ideo-tokyo-senior-industrial-designer', firmId: 'ideo-tokyo', title: 'Senior Industrial Designer', discipline: 'Industrial Designer', seniority: 'Senior', postedAt: '2026-03-25' },
+  { id: 'ideo-tokyo-design-research-lead', firmId: 'ideo-tokyo', title: 'Design Research Lead', discipline: 'UX Designer', seniority: 'Lead', postedAt: '2026-07-02' },
 
   // McKinsey Design (New York)
-  { id: 'mckinsey-design-newyork-senior-user-experience-designer', firmId: 'mckinsey-design-newyork', title: 'Senior User Experience Designer', discipline: 'UX Designer', seniority: 'Senior', postedAt: '2026-06-09' },
+  { id: 'mckinsey-design-newyork-ux-designer-experience-design', firmId: 'mckinsey-design-newyork', title: 'UX Designer - Experience Design', discipline: 'UX Designer', seniority: 'Mid', postedAt: '2026-07-02' },
+  { id: 'mckinsey-design-newyork-senior-user-experience-designer', firmId: 'mckinsey-design-newyork', title: 'Senior User Experience Designer', discipline: 'UX Designer', seniority: 'Senior', postedAt: '2026-07-02' },
+  { id: 'mckinsey-design-newyork-senior-designer', firmId: 'mckinsey-design-newyork', title: 'Senior Designer', discipline: 'UX Designer', seniority: 'Senior', postedAt: '2026-06-18' },
+  { id: 'mckinsey-design-newyork-digital-designer-ux-ui-buildbymckinsey', firmId: 'mckinsey-design-newyork', title: 'Digital Designer UX/UI - BuildByMcKinsey', discipline: 'UI Designer', seniority: 'Mid', postedAt: '2026-07-02' },
+  { id: 'mckinsey-design-newyork-senior-experience-designer-mckinsey-digital', firmId: 'mckinsey-design-newyork', title: 'Senior Experience Designer - McKinsey Digital', discipline: 'UX Designer', seniority: 'Senior', postedAt: '2026-07-02' },
+
+  // McKinsey Design (Stockholm)
+  { id: 'mckinsey-design-stockholm-ux-designer-experience-design', firmId: 'mckinsey-design-stockholm', title: 'UX Designer - Experience Design', discipline: 'UX Designer', seniority: 'Mid', postedAt: '2026-07-02' },
+  { id: 'mckinsey-design-stockholm-senior-user-experience-designer', firmId: 'mckinsey-design-stockholm', title: 'Senior User Experience Designer', discipline: 'UX Designer', seniority: 'Senior', postedAt: '2026-07-02' },
+  { id: 'mckinsey-design-stockholm-senior-designer', firmId: 'mckinsey-design-stockholm', title: 'Senior Designer', discipline: 'UX Designer', seniority: 'Senior', postedAt: '2026-06-18' },
+  { id: 'mckinsey-design-stockholm-digital-designer-ux-ui-buildbymckinsey', firmId: 'mckinsey-design-stockholm', title: 'Digital Designer UX/UI - BuildByMcKinsey', discipline: 'UI Designer', seniority: 'Mid', postedAt: '2026-07-02' },
+  { id: 'mckinsey-design-stockholm-senior-experience-designer-mckinsey-digital', firmId: 'mckinsey-design-stockholm', title: 'Senior Experience Designer - McKinsey Digital', discipline: 'UX Designer', seniority: 'Senior', postedAt: '2026-07-02' },
+
+  // Designit (Copenhagen)
+  { id: 'designit-copenhagen-senior-ux-designer', firmId: 'designit-copenhagen', title: 'Senior UX Designer', discipline: 'UX Designer', seniority: 'Senior', postedAt: '2026-07-02' },
+  { id: 'designit-copenhagen-senior-service-designer', firmId: 'designit-copenhagen', title: 'Senior Service Designer', discipline: 'UX Designer', seniority: 'Senior', postedAt: '2026-06-11' },
+
+  // Designit (London)
+  { id: 'designit-london-senior-ux-designer', firmId: 'designit-london', title: 'Senior UX Designer', discipline: 'UX Designer', seniority: 'Senior', postedAt: '2026-07-02' },
+  { id: 'designit-london-senior-service-designer', firmId: 'designit-london', title: 'Senior Service Designer', discipline: 'UX Designer', seniority: 'Senior', postedAt: '2026-06-11' },
 
   // Designit (Munich)
-  { id: 'designit-munich-junior-ui-ux-designer', firmId: 'designit-munich', title: 'Junior UI/UX Designer', discipline: 'UI Designer', seniority: 'Junior', postedAt: '2026-06-09' },
+  { id: 'designit-munich-senior-ux-designer', firmId: 'designit-munich', title: 'Senior UX Designer', discipline: 'UX Designer', seniority: 'Senior', postedAt: '2026-07-02' },
+  { id: 'designit-munich-senior-service-designer', firmId: 'designit-munich', title: 'Senior Service Designer', discipline: 'UX Designer', seniority: 'Senior', postedAt: '2026-06-11' },
 
-  // Frog Design
-  { id: 'frog-sanfrancisco-senior-service-designer', firmId: 'frog-sanfrancisco', title: 'Senior Service Designer', discipline: 'UX Designer', seniority: 'Senior', postedAt: '2026-06-09' },
-  { id: 'frog-sanfrancisco-sr-design-technologist', firmId: 'frog-sanfrancisco', title: 'Sr. Design Technologist', discipline: 'UX Designer', seniority: 'Senior', postedAt: '2026-06-09' },
-  { id: 'frog-london-creative-director-brand', firmId: 'frog-london', title: 'Creative Director, Brand', discipline: 'Creative Director', seniority: 'Mid', postedAt: '2026-06-09' },
-  { id: 'frog-london-product-design-director', firmId: 'frog-london', title: 'Product Design Director', discipline: 'Art Director', seniority: 'Mid', postedAt: '2026-06-09' },
-  { id: 'frog-london-midweight-product-designer', firmId: 'frog-london', title: 'Midweight Product Designer', discipline: 'UI Designer', seniority: 'Mid', postedAt: '2026-06-09' },
-  { id: 'frog-munich-senior-experience-designer', firmId: 'frog-munich', title: 'Senior Experience Designer', discipline: 'UX Designer', seniority: 'Senior', postedAt: '2026-06-09' },
+  // Frog Design (San Francisco)
+  { id: 'frog-sanfrancisco-senior-visual-designer', firmId: 'frog-sanfrancisco', title: 'Senior Visual Designer', discipline: 'Visual Designer', seniority: 'Senior', postedAt: '2026-07-02' },
+  { id: 'frog-sanfrancisco-senior-ux-designer', firmId: 'frog-sanfrancisco', title: 'Senior / UX Designer', discipline: 'UX Designer', seniority: 'Senior', postedAt: '2026-07-02' },
+  { id: 'frog-sanfrancisco-lead-product-designer', firmId: 'frog-sanfrancisco', title: 'Lead Product Designer', discipline: 'UI Designer', seniority: 'Lead', postedAt: '2026-07-02' },
+  { id: 'frog-sanfrancisco-senior-product-designer', firmId: 'frog-sanfrancisco', title: 'Senior Product Designer', discipline: 'UI Designer', seniority: 'Senior', postedAt: '2026-07-02' },
+  { id: 'frog-sanfrancisco-senior-service-designer', firmId: 'frog-sanfrancisco', title: 'Senior Service Designer', discipline: 'UX Designer', seniority: 'Senior', postedAt: '2026-07-02' },
+  { id: 'frog-sanfrancisco-senior-experience-designer', firmId: 'frog-sanfrancisco', title: 'Senior Experience Designer', discipline: 'UX Designer', seniority: 'Senior', postedAt: '2026-04-07' },
+
+  // Frog Design (London)
+  { id: 'frog-london-senior-visual-designer', firmId: 'frog-london', title: 'Senior Visual Designer', discipline: 'Visual Designer', seniority: 'Senior', postedAt: '2026-07-02' },
+  { id: 'frog-london-senior-ux-designer', firmId: 'frog-london', title: 'Senior / UX Designer', discipline: 'UX Designer', seniority: 'Senior', postedAt: '2026-07-02' },
+  { id: 'frog-london-lead-product-designer', firmId: 'frog-london', title: 'Lead Product Designer', discipline: 'UI Designer', seniority: 'Lead', postedAt: '2026-07-02' },
+  { id: 'frog-london-senior-product-designer', firmId: 'frog-london', title: 'Senior Product Designer', discipline: 'UI Designer', seniority: 'Senior', postedAt: '2026-07-02' },
+  { id: 'frog-london-senior-service-designer', firmId: 'frog-london', title: 'Senior Service Designer', discipline: 'UX Designer', seniority: 'Senior', postedAt: '2026-07-02' },
+  { id: 'frog-london-senior-experience-designer', firmId: 'frog-london', title: 'Senior Experience Designer', discipline: 'UX Designer', seniority: 'Senior', postedAt: '2026-04-07' },
+
+  // Frog Design (Munich)
+  { id: 'frog-munich-senior-visual-designer', firmId: 'frog-munich', title: 'Senior Visual Designer', discipline: 'Visual Designer', seniority: 'Senior', postedAt: '2026-07-02' },
+  { id: 'frog-munich-senior-ux-designer', firmId: 'frog-munich', title: 'Senior / UX Designer', discipline: 'UX Designer', seniority: 'Senior', postedAt: '2026-07-02' },
+  { id: 'frog-munich-lead-product-designer', firmId: 'frog-munich', title: 'Lead Product Designer', discipline: 'UI Designer', seniority: 'Lead', postedAt: '2026-07-02' },
+  { id: 'frog-munich-senior-product-designer', firmId: 'frog-munich', title: 'Senior Product Designer', discipline: 'UI Designer', seniority: 'Senior', postedAt: '2026-07-02' },
+  { id: 'frog-munich-senior-service-designer', firmId: 'frog-munich', title: 'Senior Service Designer', discipline: 'UX Designer', seniority: 'Senior', postedAt: '2026-07-02' },
+  { id: 'frog-munich-senior-experience-designer', firmId: 'frog-munich', title: 'Senior Experience Designer', discipline: 'UX Designer', seniority: 'Senior', postedAt: '2026-04-07' },
 
   // IBM iX (New York)
-  { id: 'ibm-ix-newyork-associate-designer-2026', firmId: 'ibm-ix-newyork', title: 'Associate Designer 2026', discipline: 'UI Designer', seniority: 'Junior', postedAt: '2026-01-10' },
+  { id: 'ibm-ix-newyork-senior-ux-designer-ibm-ix', firmId: 'ibm-ix-newyork', title: 'Senior UX Designer IBM iX', discipline: 'UX Designer', seniority: 'Senior', postedAt: '2026-07-02' },
+  { id: 'ibm-ix-newyork-entry-level-designer-2026', firmId: 'ibm-ix-newyork', title: 'Entry Level Designer 2026', discipline: 'UX Designer', seniority: 'Junior', postedAt: '2026-07-02' },
+
+  // ----------------------------------------------------------------
+  // Enterprise consultancies
+  // ----------------------------------------------------------------
+
+  // Cognizant (London)
+  { id: 'cognizant-london-digital-product-designer', firmId: 'cognizant-london', title: 'Digital Product Designer', discipline: 'UI Designer', seniority: 'Mid', postedAt: '2026-07-02' },
+  { id: 'cognizant-london-ux-designer', firmId: 'cognizant-london', title: 'UX Designer', discipline: 'UX Designer', seniority: 'Mid', postedAt: '2026-07-02' },
+  { id: 'cognizant-london-entry-level-moment-ui-ux-experience-designer', firmId: 'cognizant-london', title: 'Entry-Level Moment UI/UX Experience Designer', discipline: 'UX Designer', seniority: 'Junior', postedAt: '2026-07-02' },
+  { id: 'cognizant-london-sr-ux-designer', firmId: 'cognizant-london', title: 'Sr UX Designer', discipline: 'UX Designer', seniority: 'Senior', postedAt: '2026-07-02' },
+  { id: 'cognizant-london-lead-ux-designer', firmId: 'cognizant-london', title: 'Lead UX Designer', discipline: 'UX Designer', seniority: 'Lead', postedAt: '2026-07-02' },
+
+  // Cognizant (New York)
+  { id: 'cognizant-newyork-digital-product-designer', firmId: 'cognizant-newyork', title: 'Digital Product Designer', discipline: 'UI Designer', seniority: 'Mid', postedAt: '2026-07-02' },
+  { id: 'cognizant-newyork-ux-designer', firmId: 'cognizant-newyork', title: 'UX Designer', discipline: 'UX Designer', seniority: 'Mid', postedAt: '2026-07-02' },
+  { id: 'cognizant-newyork-entry-level-moment-ui-ux-experience-designer', firmId: 'cognizant-newyork', title: 'Entry-Level Moment UI/UX Experience Designer', discipline: 'UX Designer', seniority: 'Junior', postedAt: '2026-07-02' },
+  { id: 'cognizant-newyork-sr-ux-designer', firmId: 'cognizant-newyork', title: 'Sr UX Designer', discipline: 'UX Designer', seniority: 'Senior', postedAt: '2026-07-02' },
+  { id: 'cognizant-newyork-lead-ux-designer', firmId: 'cognizant-newyork', title: 'Lead UX Designer', discipline: 'UX Designer', seniority: 'Lead', postedAt: '2026-07-02' },
+
+  // Infosys WongDoody (London)
+  { id: 'infosys-wongdoody-london-ux-user-experience-designer-snr', firmId: 'infosys-wongdoody-london', title: '(UX) User Experience Designer, Snr.', discipline: 'UX Designer', seniority: 'Senior', postedAt: '2026-07-02' },
+  { id: 'infosys-wongdoody-london-xd-experience-designer-snr', firmId: 'infosys-wongdoody-london', title: '(XD) Experience Designer, Snr.', discipline: 'UX Designer', seniority: 'Senior', postedAt: '2026-07-02' },
+  { id: 'infosys-wongdoody-london-creative-director-design-for-dm-drogerie-markt', firmId: 'infosys-wongdoody-london', title: 'Creative Director Design - for dm-drogerie markt', discipline: 'Creative Director', seniority: 'Head of', postedAt: '2026-07-02' },
+  { id: 'infosys-wongdoody-london-product-designer', firmId: 'infosys-wongdoody-london', title: 'Product Designer', discipline: 'UI Designer', seniority: 'Mid', postedAt: '2026-07-02' },
+  { id: 'infosys-wongdoody-london-service-design-lead', firmId: 'infosys-wongdoody-london', title: 'Service Design Lead', discipline: 'UX Designer', seniority: 'Lead', postedAt: '2026-07-02' },
+
+  // Accenture Song (London)
+  { id: 'accenture-song-london-creative-agency-senior-designer', firmId: 'accenture-song-london', title: 'Creative Agency Senior Designer', discipline: 'Visual Designer', seniority: 'Senior', postedAt: '2026-07-02' },
+  { id: 'accenture-song-london-droga5-associate-creative-director-art', firmId: 'accenture-song-london', title: 'Droga5 Associate Creative Director, Art', discipline: 'Art Director', seniority: 'Head of', postedAt: '2026-07-02' },
+  { id: 'accenture-song-london-droga5-senior-art-director', firmId: 'accenture-song-london', title: 'Droga5 Senior Art Director', discipline: 'Art Director', seniority: 'Senior', postedAt: '2026-07-02' },
+  { id: 'accenture-song-london-design-system-specialist-ux-ui', firmId: 'accenture-song-london', title: 'Design System Specialist - UX/UI', discipline: 'UI Designer', seniority: 'Mid', postedAt: '2026-07-02' },
+  { id: 'accenture-song-london-droga5-senior-designer', firmId: 'accenture-song-london', title: 'Droga5 Senior Designer', discipline: 'Visual Designer', seniority: 'Senior', postedAt: '2026-07-02' },
+
+  // Accenture Song (Dublin)
+  { id: 'accenture-song-dublin-creative-agency-senior-designer', firmId: 'accenture-song-dublin', title: 'Creative Agency Senior Designer', discipline: 'Visual Designer', seniority: 'Senior', postedAt: '2026-07-02' },
+  { id: 'accenture-song-dublin-droga5-associate-creative-director-art', firmId: 'accenture-song-dublin', title: 'Droga5 Associate Creative Director, Art', discipline: 'Art Director', seniority: 'Head of', postedAt: '2026-07-02' },
+  { id: 'accenture-song-dublin-droga5-senior-art-director', firmId: 'accenture-song-dublin', title: 'Droga5 Senior Art Director', discipline: 'Art Director', seniority: 'Senior', postedAt: '2026-07-02' },
+  { id: 'accenture-song-dublin-design-system-specialist-ux-ui', firmId: 'accenture-song-dublin', title: 'Design System Specialist - UX/UI', discipline: 'UI Designer', seniority: 'Mid', postedAt: '2026-07-02' },
+  { id: 'accenture-song-dublin-droga5-senior-designer', firmId: 'accenture-song-dublin', title: 'Droga5 Senior Designer', discipline: 'Visual Designer', seniority: 'Senior', postedAt: '2026-07-02' },
+
+  // Accenture Song (Stockholm)
+  { id: 'accenture-song-stockholm-creative-agency-senior-designer', firmId: 'accenture-song-stockholm', title: 'Creative Agency Senior Designer', discipline: 'Visual Designer', seniority: 'Senior', postedAt: '2026-07-02' },
+  { id: 'accenture-song-stockholm-droga5-associate-creative-director-art', firmId: 'accenture-song-stockholm', title: 'Droga5 Associate Creative Director, Art', discipline: 'Art Director', seniority: 'Head of', postedAt: '2026-07-02' },
+  { id: 'accenture-song-stockholm-droga5-senior-art-director', firmId: 'accenture-song-stockholm', title: 'Droga5 Senior Art Director', discipline: 'Art Director', seniority: 'Senior', postedAt: '2026-07-02' },
+  { id: 'accenture-song-stockholm-design-system-specialist-ux-ui', firmId: 'accenture-song-stockholm', title: 'Design System Specialist - UX/UI', discipline: 'UI Designer', seniority: 'Mid', postedAt: '2026-07-02' },
+  { id: 'accenture-song-stockholm-droga5-senior-designer', firmId: 'accenture-song-stockholm', title: 'Droga5 Senior Designer', discipline: 'Visual Designer', seniority: 'Senior', postedAt: '2026-07-02' },
+
+  // Deloitte Digital (New York)
+  { id: 'deloitte-digital-newyork-lead-ux-product-designer', firmId: 'deloitte-digital-newyork', title: 'Lead UX Product Designer', discipline: 'UX Designer', seniority: 'Lead', postedAt: '2026-07-02' },
+  { id: 'deloitte-digital-newyork-manager-ux-product-design', firmId: 'deloitte-digital-newyork', title: 'Manager, UX Product Design', discipline: 'UX Designer', seniority: 'Senior', postedAt: '2026-07-02' },
+  { id: 'deloitte-digital-newyork-creative-director-ux', firmId: 'deloitte-digital-newyork', title: 'Creative Director, UX', discipline: 'Creative Director', seniority: 'Head of', postedAt: '2026-07-02' },
+  { id: 'deloitte-digital-newyork-group-creative-director-ux-ui', firmId: 'deloitte-digital-newyork', title: 'Group Creative Director, UX/UI', discipline: 'Creative Director', seniority: 'Head of', postedAt: '2026-07-02' },
+
+  // Deloitte Digital (London)
+  { id: 'deloitte-digital-london-lead-ux-product-designer', firmId: 'deloitte-digital-london', title: 'Lead UX Product Designer', discipline: 'UX Designer', seniority: 'Lead', postedAt: '2026-07-02' },
+  { id: 'deloitte-digital-london-manager-ux-product-design', firmId: 'deloitte-digital-london', title: 'Manager, UX Product Design', discipline: 'UX Designer', seniority: 'Senior', postedAt: '2026-07-02' },
+  { id: 'deloitte-digital-london-creative-director-ux', firmId: 'deloitte-digital-london', title: 'Creative Director, UX', discipline: 'Creative Director', seniority: 'Head of', postedAt: '2026-07-02' },
+  { id: 'deloitte-digital-london-group-creative-director-ux-ui', firmId: 'deloitte-digital-london', title: 'Group Creative Director, UX/UI', discipline: 'Creative Director', seniority: 'Head of', postedAt: '2026-07-02' },
+
+  // Deloitte Digital (Stockholm)
+  { id: 'deloitte-digital-stockholm-lead-ux-product-designer', firmId: 'deloitte-digital-stockholm', title: 'Lead UX Product Designer', discipline: 'UX Designer', seniority: 'Lead', postedAt: '2026-07-02' },
+  { id: 'deloitte-digital-stockholm-manager-ux-product-design', firmId: 'deloitte-digital-stockholm', title: 'Manager, UX Product Design', discipline: 'UX Designer', seniority: 'Senior', postedAt: '2026-07-02' },
+  { id: 'deloitte-digital-stockholm-creative-director-ux', firmId: 'deloitte-digital-stockholm', title: 'Creative Director, UX', discipline: 'Creative Director', seniority: 'Head of', postedAt: '2026-07-02' },
+  { id: 'deloitte-digital-stockholm-group-creative-director-ux-ui', firmId: 'deloitte-digital-stockholm', title: 'Group Creative Director, UX/UI', discipline: 'Creative Director', seniority: 'Head of', postedAt: '2026-07-02' },
 
   // Sopra Steria (Paris)
-  { id: 'sopra-steria-paris-ux-ui-designer-confirme-e-editeur-de-logiciels-ile-de-france', firmId: 'sopra-steria-paris', title: 'UX/UI Designer confirme/e - Editeur de logiciels - Ile-de-France', discipline: 'UX Designer', seniority: 'Senior', postedAt: '2026-06-09' },
+  { id: 'sopra-steria-paris-ux-ui-designer-confirm-e-editeur-de-logiciels-ile-de-france', firmId: 'sopra-steria-paris', title: 'UX/UI Designer confirmé/e – Editeur de logiciels – Ile-de-France', discipline: 'UX Designer', seniority: 'Senior', postedAt: '2026-07-02' },
 
   // ----------------------------------------------------------------
-  // Kept from previous refresh — careers pages unreachable on 2026-06-09
+  // Nordic IT consultancies
   // ----------------------------------------------------------------
 
-  // snask.com — no careers page found
+  // Nitor (Helsinki)
+  { id: 'nitor-senior-ux-designer', firmId: 'nitor', title: 'Senior UX Designer', discipline: 'UX Designer', seniority: 'Senior', postedAt: '2026-07-02' },
+  { id: 'nitor-senior-digital-designer', firmId: 'nitor', title: 'Senior Digital Designer', discipline: 'Visual Designer', seniority: 'Senior', postedAt: '2026-07-02' },
+
+  // Telia (Vilnius / Tallinn)
+  { id: 'telia-ux-ui-designer', firmId: 'telia', title: 'UX/UI Designer', discipline: 'UI Designer', seniority: 'Mid', postedAt: '2026-07-02' },
+  { id: 'telia-senior-ux-designer', firmId: 'telia', title: 'Senior UX Designer', discipline: 'UX Designer', seniority: 'Senior', postedAt: '2026-07-02' },
+
+  // Prevas (Stockholm)
+  { id: 'prevas-ux-designer', firmId: 'prevas', title: 'UX Designer', discipline: 'UX Designer', seniority: 'Mid', postedAt: '2026-07-02' },
+
+  // Digitalent (Stockholm)
+  { id: 'digitalent-experience-designer', firmId: 'digitalent', title: 'Experience Designer', discipline: 'UX Designer', seniority: 'Senior', postedAt: '2026-07-02' },
+  { id: 'digitalent-ux-designer-to-consultant-assignment', firmId: 'digitalent', title: 'UX Designer to Consultant Assignment', discipline: 'UX Designer', seniority: 'Mid', postedAt: '2026-07-02' },
+
+  // ----------------------------------------------------------------
+  // Kept from previous refresh — careers pages unreachable on 2026-07-02
+  // ----------------------------------------------------------------
+
+  // snask.com — 403 on all paths; no careers page found
   { id: 'j-4', firmId: 'snask', title: 'Lead Brand Designer', discipline: 'Brand Designer', seniority: 'Lead', postedAt: daysAgo(3) },
-
-  // thisisbond.com — no careers/jobs page found
-  { id: 'j-9', firmId: 'bond', title: 'Senior Visual Designer', discipline: 'Visual Designer', seniority: 'Senior', postedAt: daysAgo(2) },
-  { id: 'j-10', firmId: 'bond', title: 'Brand Designer', discipline: 'Brand Designer', seniority: 'Mid', postedAt: daysAgo(8) },
 
   // kurppa.fi — JS-only site, no listings extractable
   { id: 'j-11', firmId: 'kurppa', title: 'Art Director', discipline: 'Art Director', seniority: 'Senior', postedAt: daysAgo(5) },
 
   // latigre.net — careers page not found
   { id: 'j-32', firmId: 'la-tigre', title: 'Visual Designer', discipline: 'Visual Designer', seniority: 'Mid', postedAt: daysAgo(4) },
-
-  // charactersf.com — site not accessible
-  { id: 'j-40', firmId: 'character-sf', title: 'Senior Brand Designer', discipline: 'Brand Designer', seniority: 'Senior', postedAt: daysAgo(4) },
-
-  // ueno.co — 404 on all careers paths
-  { id: 'j-45', firmId: 'ueno', title: 'Senior UI Designer', discipline: 'UI Designer', seniority: 'Senior', postedAt: daysAgo(6) },
-
-  // tcs.com — no London creative roles found
-  { id: 'j-61', firmId: 'tcs-interactive-london', title: 'Senior UX Designer', discipline: 'UX Designer', seniority: 'Senior', postedAt: daysAgo(5) },
-
-  // doberman.co — site not accessible
-  { id: 'j-84', firmId: 'ey-doberman-stockholm', title: 'Senior Visual Designer', discipline: 'Visual Designer', seniority: 'Senior', postedAt: hoursAgo(6) },
-  { id: 'j-85', firmId: 'ey-doberman-newyork', title: 'Senior UX Designer', discipline: 'UX Designer', seniority: 'Senior', postedAt: daysAgo(4) },
-
-  // Cinode Part 1 (itm8, silo-ai, qestit, twoday, nitor, telia, knightec,
-  // fujitsu-tokyo, prevas, b3, omegapoint, softronic, kvadrat, nektab) —
-  // scrape agent returned no usable results; kept as unreachable
-  { id: 'j-93', firmId: 'twoday', title: 'Lead Visual Designer', discipline: 'Visual Designer', seniority: 'Lead', postedAt: daysAgo(1) },
-  { id: 'j-94', firmId: 'nitor', title: 'Senior Visual Designer', discipline: 'Visual Designer', seniority: 'Senior', postedAt: daysAgo(6) },
-  { id: 'j-95', firmId: 'knightec', title: 'Senior Industrial Designer', discipline: 'Industrial Designer', seniority: 'Senior', postedAt: hoursAgo(11) },
-  { id: 'j-96', firmId: 'prevas', title: 'Industrial Designer, Embedded', discipline: 'Industrial Designer', seniority: 'Mid', postedAt: daysAgo(7) },
-  { id: 'j-97', firmId: 'b3', title: 'Senior UX Designer', discipline: 'UX Designer', seniority: 'Senior', postedAt: daysAgo(3) },
-  { id: 'j-98', firmId: 'omegapoint', title: 'Senior Visual Designer', discipline: 'Visual Designer', seniority: 'Senior', postedAt: daysAgo(5) },
-
-  // advania.com — JS-only site, listings not extractable
-  { id: 'j-104', firmId: 'advania-reykjavik', title: 'Senior UI Designer', discipline: 'UI Designer', seniority: 'Senior', postedAt: daysAgo(5) },
-
-  // amd.com/silo-ai — no design roles found
-  { id: 'j-106', firmId: 'silo-ai', title: 'Visual Designer, ML Tooling', discipline: 'Visual Designer', seniority: 'Mid', postedAt: daysAgo(3) },
-
-  // itm8.com — no design roles found
-  { id: 'j-107', firmId: 'itm8', title: 'Senior UX Designer', discipline: 'UX Designer', seniority: 'Senior', postedAt: daysAgo(6) },
 ];
